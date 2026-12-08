@@ -1,6 +1,6 @@
 # 0G Builder Grants
 
-**Free AI compute for Web3/AI protocol builders.**
+**Free AI compute for Web3/AI protocol builders. Build your single-employee company with AI.**
 
 Powered by [0G Network](https://0g.ai) iAI credits. Administered by [MAD Bounty](https://madbounty.org).
 
@@ -8,96 +8,94 @@ Powered by [0G Network](https://0g.ai) iAI credits. Administered by [MAD Bounty]
 
 ## What You Get
 
-| Grant Type | Credits | Duration | How to Get |
-|------------|---------|----------|------------|
-| **Probe Grant** | $10 flat | 24 hours | Apply online → auto-reviewed |
-| **Full Grant** | $10/day | 10 days | Operator-issued after Probe ships something |
+Access to 100+ AI models (Claude, GPT, Gemini, DeepSeek, GLM, and more) via a single OpenAI-compatible API key on the 0G router. No credit card. No signup. Just build.
 
-Credits give you access to 100+ models on the 0G router (Claude, GPT, Gemini, GLM, DeepSeek, and more) via OpenAI-compatible API.
+**Probe Grant** — $10 flat / 24 hours → apply online, reviewed within 48h
+**Full Grant** — $10/day / 10 days → issued after Probe demonstrates real progress
+**Extended Grant** — custom amount / custom duration → for builders showing strong traction
+
+In exchange: **5% of your protocol's fees** go to the MAD Bounty treasury for the first 90 days after launch. Good-faith commitment, recorded in your GitHub repo.
 
 ---
 
-## The Deal
+## Who This Is For
 
-In exchange for credits, you commit **5% of your protocol's fees** to the [MAD Bounty treasury](https://madbounty.org) for the first 90 days after your protocol goes live.
+Individuals who want to experiment with a **single-employee company powered by AI**. No team needed, no funding needed — just an idea and the will to ship.
 
-This isn't enforced by a contract today — it's a public commitment recorded in this repo. We're building toward on-chain covenant tooling. For now, your word and your GitHub history are the record.
+We fund builders working on:
+- AI agent infrastructure (coordination, memory, payments, verification)
+- Web3 protocols with AI as a core component
+- Tools built on [MAD Bounty](https://madbounty.org) or 0G Network
+- Anything where AI is your coworker, not just a feature
 
 ---
 
 ## How to Apply
 
-### 1. Create your grant repo
+**1. Create your own grant repo**
 
-Create a **public** GitHub repo for your project and add an `APPLICATION.md` file to the root. Use this template:
+Make a public GitHub repo for your project and add `APPLICATION.md` to the root. This is **your** repo — not ours. We read it to verify your application.
 
-```
-# [Project Name] — Grant Application
+```markdown
+# [Your Project Name] — Grant Application
 
 ## What I'm Building
-<!-- 2–4 sentences. What is it, who is it for, why does it need AI compute. -->
+2-4 sentences: what it does, who it's for, why it needs AI compute.
 
 ## Why 0G / MAD Bounty
-<!-- How does your project connect to AI agents, Web3 protocols, or the MAD Bounty ecosystem. -->
+How your project connects to AI agents, Web3, or the MAD Bounty ecosystem.
 
 ## Wallet Address
-<!-- Base mainnet address for future fee commitments -->
+Your Base mainnet address for future fee commitments.
 
 ## 5% Fee Commitment
-I commit to routing 5% of [Project Name]'s protocol fees to the MAD Bounty treasury
-(0x0b7c13C7678DB27221299697b1b3102867006430) for the first 90 days after mainnet launch.
+I commit to routing 5% of [Project Name]'s protocol fees to the MAD Bounty
+treasury (0x0b7c13C7678DB27221299697b1b3102867006430) for the first 90 days
+after mainnet launch.
 
 ## Contact
-<!-- Email or Telegram handle -->
+Email or Telegram handle.
 ```
 
-### 2. Submit online
+**2. Submit the form at [madbounty.org/grants](https://madbounty.org/grants)**
 
-Go to **[madbounty.org/grants](https://madbounty.org/grants)** and fill in the form with your GitHub handle, repo URL, and email.
+We verify your `APPLICATION.md` exists in your repo root and review within 48 hours.
 
-Your application is reviewed within 48 hours. If approved, you receive your API key by email.
+**3. Receive your API key by email**
+
+Use it immediately with any OpenAI-compatible SDK:
+```python
+from openai import OpenAI
+client = OpenAI(base_url="https://router-api.0g.ai/v1", api_key="YOUR_KEY")
+```
 
 ---
 
-## Using Your Key
+## Keeping Your Grant Active
 
-```bash
-curl https://router-api.0g.ai/v1/chat/completions \
-  -H "Authorization: Bearer YOUR_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "claude-opus-5-5",
-    "messages": [{"role": "user", "content": "Hello"}]
-  }'
-```
+Add a `updates/` folder to your repo and commit weekly updates showing what you built. No commit in 7 days = warning. No commit in 10 days = key flagged for review.
 
-Base URL: `https://router-api.0g.ai/v1`  
-Compatible with any OpenAI SDK — just set `base_url` and `api_key`.
+Apply for a renewal or extension by updating your `APPLICATION.md` with what you shipped. Extended grants have no fixed ceiling — strong progress unlocks more compute.
 
 ---
 
-## Renewal (Full Grant → Extension)
+## Full Guide
 
-After your Probe Grant, if you've shipped something, create a folder in this repo under `updates/` via PR:
-
-```
-updates/
-  your-github-handle/
-    week-01.md   ← what you built, links to commits or deployed contracts
-```
-
-No update in 7 days = warning. No update in 10 days = key flagged for review.
-
-A renewal application is a PR that updates your `APPLICATION.md` with what you shipped. The operator reviews and issues a new tranche.
+Read [GUIDE.md](./GUIDE.md) for:
+- Complete API docs (Python, JS, curl, AI-agent-ready format)
+- Model selection and cost guidance
+- 0G router tips: reasoning models, streaming, caching, error codes
+- How to structure your updates
+- Fee commitment mechanics and MAD Bounty integration
 
 ---
 
 ## Active Grantees
 
-See [`grants/`](./grants/) for the current registry.
+See [`grants/`](./grants/) for the registry.
 
 ---
 
 ## Questions
 
-Open an issue on this repo or reach out via [MAD Bounty Discord](https://discord.gg/madbounty).
+Open an issue on this repo or reach out at [madbounty.org](https://madbounty.org).
